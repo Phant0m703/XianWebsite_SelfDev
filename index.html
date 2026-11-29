@@ -13,15 +13,16 @@
   </head>
 
   <body>
-    <header class="nav">
+    
+   <header class="nav">
+  <a href="#home" class="logo">XIAN LALIMARMO</a>
 
-      <nav>
-        <a href="#home" class="logo">XIAN LALIMARMO</a>
-        <a href="#works">WORKS</a>
-        <a href="#about">ABOUT</a>
-        <a href="#contact">CONTACT</a>
-      </nav>
-    </header>
+  <nav>
+    <a href="#works">WORKS</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
 
     <main id="home">
       <section class="hero">
@@ -36,9 +37,44 @@
           <p>“create what you want to see in the world”</p>
         </div>
 
-
-        <h2 id="works">my works.</h2>
       </section>
+        <h2 id="works">my works.</h2>
+<section class="works" id="works">
+  <h2>my works.</h2>
+
+  <div class="portfolio-carousel">
+    <button class="carousel-button previous" aria-label="Previous project">
+    </button>
+
+    <div class="portfolio-card side-card left-card">
+      <img src="plan1.pdf" alt="Project 1">
+    </div>
+
+    <div class="portfolio-card featured-card">
+      <img src="project2.png" alt="Featured project">
+
+      <div class="project-info">
+        <h3>Project Name</h3>
+        <p>A short description of my project goes here.</p>
+        <a href="#" target="_blank">view project</a>
+      </div>
+    </div>
+
+    <div class="portfolio-card side-card right-card">
+      <img src="project3.png" alt="Project 3">
+    </div>
+
+    <button class="carousel-button next" aria-label="Next project">
+    </button>
+  </div>
+
+  <div class="carousel-dots">
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</section>
 
       <section class="about" id="about">
         <h2>about me.</h2>
