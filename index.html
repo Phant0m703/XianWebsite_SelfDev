@@ -1,120 +1,228 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Xian Lalimarmo | Self-Dev Website</title>
+  <title>Xian Lalimarmo | Self-Dev Website</title>
 
-    <link rel="stylesheet" href="styles.css" />
-  </head>
+  <link rel="stylesheet" href="styles.css">
+</head>
 
-  <body>
-    
-   <header class="nav">
-  <a href="#home" class="logo">XIAN LALIMARMO</a>
+<body>
 
-  <nav>
-    <a href="#works">WORKS</a>
-    <a href="#about">ABOUT</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
-</header>
+  <header class="nav">
+    <a href="#home" class="logo">XIAN LALIMARMO</a>
 
-    <main id="home">
-      <section class="hero">
-        <h1>developer / designer</h1>
+    <nav>
+      <a href="#works">WORKS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
 
-        <div class="hero-image">
-          <img
-            src="homeimage.png"
-            alt="Dark bar interior"
-          />
+  <main id="home">
 
-          <p>“create what you want to see in the world”</p>
+    <!-- Hero section -->
+    <section class="hero">
+      <h1>developer / designer</h1>
+
+      <div class="hero-image">
+        <img src="homeimage.png" alt="Dark bar interior">
+        <p>“create what you want to see in the world”</p>
+      </div>
+    </section>
+
+    <!-- Works section -->
+    <section class="works" id="works">
+      <h2>my works.</h2>
+
+      <!-- Carousel controls -->
+      <input type="radio" name="slider" id="slide1" checked>
+      <input type="radio" name="slider" id="slide2">
+      <input type="radio" name="slider" id="slide3">
+      <input type="radio" name="slider" id="slide4">
+
+      <div class="portfolio-carousel">
+
+        <div class="portfolio-track">
+
+          <article class="portfolio-card">
+            <iframe src="plan1.pdf" title="Plan 1"></iframe>
+            <div class="portfolio-info">
+              <h3>Project 1</h3>
+              <a href="#pdf1">open PDF</a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <iframe src="plan2.pdf" title="Plan 2"></iframe>
+            <div class="portfolio-info">
+              <h3>Project 2</h3>
+              <a href="#pdf2">open PDF</a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <iframe src="smap.pdf" title="SMAP"></iframe>
+            <div class="portfolio-info">
+              <h3>Project 3</h3>
+              <a href="#pdf3">open PDF</a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <iframe src="personalbrand.pdf" title="Personal Brand"></iframe>
+            <div class="portfolio-info">
+              <h3>Project 4</h3>
+              <a href="#pdf4">open PDF</a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <iframe src="cg.pdf" title="CG Project"></iframe>
+            <div class="portfolio-info">
+              <h3>Project 5</h3>
+              <a href="#pdf5">open PDF</a>
+            </div>
+          </article>
+
+          <article class="portfolio-card">
+            <iframe src="creativeint.pdf" title="Creative Intelligence"></iframe>
+            <div class="portfolio-info">
+              <h3>Project 6</h3>
+              <a href="#pdf6">open PDF</a>
+            </div>
+          </article>
+
         </div>
 
-      </section>
-        <h2 id="works">my works.</h2>
-<section class="works" id="works">
-  <h2>my works.</h2>
+        <!-- Previous arrows -->
+        <label for="slide1" class="arrow previous previous-2">
+          &#10094;
+        </label>
 
-  <div class="portfolio-carousel">
-    <button class="carousel-button previous" aria-label="Previous project">
-    </button>
+        <label for="slide2" class="arrow previous previous-3">
+          &#10094;
+        </label>
 
-    <div class="portfolio-card side-card left-card">
-      <img src="plan1.pdf" alt="Project 1">
-    </div>
+        <label for="slide3" class="arrow previous previous-4">
+          &#10094;
+        </label>
 
-    <div class="portfolio-card featured-card">
-      <img src="project2.png" alt="Featured project">
+        <!-- Next arrows -->
+        <label for="slide2" class="arrow next next-1">
+          &#10095;
+        </label>
 
-      <div class="project-info">
-        <h3>Project Name</h3>
-        <p>A short description of my project goes here.</p>
-        <a href="#" target="_blank">view project</a>
+        <label for="slide3" class="arrow next next-2">
+          &#10095;
+        </label>
+
+        <label for="slide4" class="arrow next next-3">
+          &#10095;
+        </label>
+
+      </div>
+
+      <!-- Carousel dots -->
+      <div class="carousel-dots">
+        <label for="slide1"></label>
+        <label for="slide2"></label>
+        <label for="slide3"></label>
+        <label for="slide4"></label>
+      </div>
+    </section>
+
+    <!-- PDF mini windows -->
+    <div id="pdf1" class="pdf-modal">
+      <div class="pdf-window">
+        <a href="#works" class="close-modal">&times;</a>
+        <iframe src="plan1.pdf" title="Plan 1 PDF"></iframe>
       </div>
     </div>
 
-    <div class="portfolio-card side-card right-card">
-      <img src="project3.png" alt="Project 3">
+    <div id="pdf2" class="pdf-modal">
+      <div class="pdf-window">
+        <a href="#works" class="close-modal">&times;</a>
+        <iframe src="plan2.pdf" title="Plan 2 PDF"></iframe>
+      </div>
     </div>
 
-    <button class="carousel-button next" aria-label="Next project">
-    </button>
-  </div>
+    <div id="pdf3" class="pdf-modal">
+      <div class="pdf-window">
+        <a href="#works" class="close-modal">&times;</a>
+        <iframe src="smap.pdf" title="SMAP PDF"></iframe>
+      </div>
+    </div>
 
-  <div class="carousel-dots">
-    <span class="active"></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</section>
+    <div id="pdf4" class="pdf-modal">
+      <div class="pdf-window">
+        <a href="#works" class="close-modal">&times;</a>
+        <iframe src="personalbrand.pdf" title="Personal Brand PDF"></iframe>
+      </div>
+    </div>
 
-      <section class="about" id="about">
-        <h2>about me.</h2>
+    <div id="pdf5" class="pdf-modal">
+      <div class="pdf-window">
+        <a href="#works" class="close-modal">&times;</a>
+        <iframe src="cg.pdf" title="CG PDF"></iframe>
+      </div>
+    </div>
 
-        <div class="about-content">
-          <img
-            src="portrait.png"
-            alt="Portrait of Xian Lalimarmo"
-          />
+    <div id="pdf6" class="pdf-modal">
+      <div class="pdf-window">
+        <a href="#works" class="close-modal">&times;</a>
+        <iframe src="creativeint.pdf" title="Creative Intelligence PDF"></iframe>
+      </div>
+    </div>
 
-          <div>
-            <p>Hi! I'm Xian Benedict G. Lalimarmo.</p>
+    <!-- About section -->
+    <section class="about" id="about">
+      <h2>about me.</h2>
 
-            <p>
-              I am a Computer Science student who believes in embracing <strong>creativity and ingenuity.</strong>
-            </p>
-          </div>
+      <div class="about-content">
+        <img src="portrait.png" alt="Portrait of Xian Lalimarmo">
+
+        <div>
+          <p>Hi! I'm Xian Benedict G. Lalimarmo.</p>
+
+          <p>
+            I am a Computer Science student who believes in embracing <strong>creativity and ingenuity.</strong>
+          </p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="contact" id="contact">
-        <h2>contacts.</h2>
+    <!-- Contact section -->
+    <section class="contact" id="contact">
+      <h2>contacts.</h2>
 
-        <div class="contact-grid">
-          <p>Let's create something meaningful together.</p>
+      <div class="contact-grid">
+        <p>Let's create something meaningful together.</p>
 
-          <form>
-            <label for="name">Name</label>
-            <input id="name" type="text" />
+        <form>
+          <label for="name">Name</label>
+          <input id="name" type="text">
 
-            <label for="email">Email</label>
-            <input id="email" type="email" />
+          <label for="email">Email</label>
+          <input id="email" type="email">
 
-            <label for="message">Message</label>
-            <textarea id="message" rows="4"></textarea>
+          <label for="message">Message</label>
+          <textarea id="message" rows="4"></textarea>
 
-            <button type="submit">send message</button>
-          </form>
-        </div>
-      </section>
-    </main>
-  </body>
+          <button type="submit">send message</button>
+        </form>
+      </div>
+    </section>
+
+
+<a href="#home" class="back-to-top" aria-label="Back to home">
+</a>
+
+
+  </main>
+
+
+</body>
 </html>

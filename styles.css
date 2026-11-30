@@ -1,4 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* =========================
+   Variables and reset
+========================= */
 
 :root {
   --blue: #087cf0;
@@ -17,43 +21,63 @@ html {
 body {
   margin: 0;
   color: var(--white);
+  font-family: Inter, Arial, sans-serif;
   background: linear-gradient(
     180deg,
     #001323 0%,
     #0051a3 67%,
     #000000 100%
   );
-  font-family: Inter, Arial, sans-serif;
 }
+
+a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+p {
+  margin: 0;
+  font-weight: 400;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+section {
+  padding-left: 5.7vw;
+  padding-right: 5.7vw;
+}
+
+/* =========================
+   Navigation
+========================= */
 
 .nav {
   position: absolute;
   z-index: 5;
   top: 0;
   left: 0;
-  width: 100%;
 
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
 
+  width: 100%;
   padding: 44px 5.7vw;
+
   font-size: clamp(0.78rem, 1.3vw, 1.1rem);
 }
 
-.nav a {
-  color: var(--white);
-  text-decoration: none;
+.nav a:hover {
+  text-shadow: 0 0 5px white, 0 0 20px white;
 }
 
-    nav a:hover {
-      text-shadow: 0 0 5px white, 0 0 20px white;
-    }
-
 .logo {
-  left: 10px;
   font-weight: 700;
-
 }
 
 nav {
@@ -61,17 +85,24 @@ nav {
   gap: 28px;
 }
 
-section {
-  padding: 0 5.7vw;
-}
+/* =========================
+   Headings and animation
+========================= */
 
 h1 {
-  margin: 0;
   font-weight: 700;
- text-shadow: 0 0 2px white, 0 0 5px white;
- opacity: 0;
+  text-shadow: 0 0 2px white, 0 0 5px white;
+
+  opacity: 0;
   transform: translateY(20px);
   animation: fadeInUp 1s ease-out forwards;
+}
+
+h2 {
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.08em;
+  text-align: right;
 }
 
 @keyframes fadeInUp {
@@ -79,41 +110,43 @@ h1 {
     opacity: 1;
     transform: translateY(0);
   }
-} 
+}
 
-h2 {
-  margin: 0;
-  font-weight: 600;
-}
-p {
-  margin: 0;
-  font-weight: 400;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
-}
+/* =========================
+   Hero section
+========================= */
 
 .hero {
   min-height: 1200px;
   padding-top: 135px;
 }
 
-h1 {
-  text-align: center;
+.hero h1 {
   font-size: clamp(3.2rem, 8.2vw, 8.7rem);
-  letter-spacing: -0.08em;
   line-height: 0.95;
+  letter-spacing: -0.08em;
+  text-align: center;
 }
 
 .hero-image {
   position: relative;
+
   height: 500px;
   margin-top: 25px;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
-  animation: fadeInUp 1s ease-out forwards
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 50%,
+    transparent 100%
+  );
+
+  animation: fadeInUp 1s ease-out forwards;
 }
 
 .hero-image::after {
   content: "";
+
   position: absolute;
   inset: 0;
 
@@ -138,127 +171,175 @@ h1 {
   top: 17px;
   width: 100%;
 
-  text-align: center;
   font-size: clamp(1.2rem, 2.1vw, 2.1rem);
   font-weight: 500;
+  text-align: center;
 }
 
-.hero h2 {
-  margin-top: 55px;
-  font-size: clamp(2.8rem, 5vw, 5.2rem);
-  letter-spacing: -0.08em;
-}
+/* =========================
+   Works section
+========================= */
 
 .works {
   min-height: 850px;
   padding-top: 80px;
+  padding-bottom: 100px;
   overflow: hidden;
 }
 
 .works h2 {
   margin-bottom: 45px;
-  font-size: clamp(2.8rem, 5vw, 5.2rem);
-  letter-spacing: -0.08em;
+}
+
+/* Hide radio buttons */
+.works > input {
+  display: none;
 }
 
 .portfolio-carousel {
   position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.portfolio-track {
   display: flex;
-  align-items: center;
-  justify-content: center;
   gap: 25px;
-  min-height: 470px;
+  width: max-content;
+
+  transition: transform 0.6s ease;
 }
 
 .portfolio-card {
   position: relative;
+
+  flex: 0 0 31vw;
+  height: 430px;
   overflow: hidden;
-  background: #001426;
+
+  background: var(--deep);
   border-radius: 8px;
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
 }
 
-.portfolio-card img {
-  display: block;
+.portfolio-card iframe {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  border: 0;
+  background: white;
+
+  /* Prevents PDF viewer from blocking buttons */
+  pointer-events: none;
 }
 
-.featured-card {
-  width: min(700px, 65vw);
-  height: 430px;
+.portfolio-info {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 2;
+
+  padding: 45px 20px 20px;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 20, 38, 0.98)
+  );
 }
 
-.featured-card::after {
-  content: "";
-  position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(transparent, rgba(0, 20, 38, 0.95));
+.portfolio-info h3 {
+  margin-bottom: 12px;
+  font-size: 1.2rem;
 }
 
-.project-info {
-  position: absolute;
-  z-index: 3;
-  bottom: 25px;
-  left: 30px;
-  right: 30px;
-}
-
-.project-info h3 {
-  margin: 0 0 8px;
-  font-size: 1.8rem;
-}
-
-.project-info p {
-  margin-bottom: 15px;
-}
-
-.project-info a {
+.portfolio-info a {
   display: inline-block;
-  padding: 10px 18px;
+
+  padding: 9px 16px;
+
   color: #00203b;
-  text-decoration: none;
   background: white;
   border-radius: 999px;
 }
 
-.side-card {
-  width: 180px;
-  height: 330px;
-  opacity: 0.45;
-  filter: brightness(0.6);
+.portfolio-info a:hover {
+  background: #dceeff;
 }
 
-.left-card {
-  transform: translateX(80px);
+/* Carousel movement */
+
+#slide1:checked ~ .portfolio-carousel .portfolio-track {
+  transform: translateX(0);
 }
 
-.right-card {
-  transform: translateX(-80px);
+#slide2:checked ~ .portfolio-carousel .portfolio-track {
+  transform: translateX(calc(-31vw - 25px));
 }
 
-.carousel-button {
+#slide3:checked ~ .portfolio-carousel .portfolio-track {
+  transform: translateX(calc(-62vw - 50px));
+}
+
+#slide4:checked ~ .portfolio-carousel .portfolio-track {
+  transform: translateX(calc(-93vw - 75px));
+}
+
+/* Arrows */
+
+.arrow {
   position: absolute;
-  z-index: 4;
+  top: 50%;
+  z-index: 5;
+
+  display: none;
   width: 48px;
   height: 48px;
+
   color: white;
   font-size: 2rem;
-  background: rgba(0, 20, 38, 0.75);
-  border: 0;
+  line-height: 43px;
+  text-align: center;
+
+  background: rgba(0, 20, 38, 0.9);
   border-radius: 50%;
   cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.arrow:hover {
+  background: rgba(8, 124, 240, 0.95);
 }
 
 .previous {
-  left: 2%;
+  left: 10px;
 }
 
 .next {
-  right: 2%;
+  right: 10px;
 }
+
+/* Slide 1 */
+#slide1:checked ~ .portfolio-carousel .next-1 {
+  display: block;
+}
+
+/* Slide 2 */
+#slide2:checked ~ .portfolio-carousel .previous-2,
+#slide2:checked ~ .portfolio-carousel .next-2 {
+  display: block;
+}
+
+/* Slide 3 */
+#slide3:checked ~ .portfolio-carousel .previous-3,
+#slide3:checked ~ .portfolio-carousel .next-3 {
+  display: block;
+}
+
+/* Slide 4 */
+#slide4:checked ~ .portfolio-carousel .previous-4 {
+  display: block;
+}
+
+/* Carousel dots */
 
 .carousel-dots {
   display: flex;
@@ -267,17 +348,81 @@ h1 {
   margin-top: 25px;
 }
 
-.carousel-dots span {
+.carousel-dots label {
   width: 18px;
   height: 8px;
   background: rgba(255, 255, 255, 0.35);
   border-radius: 10px;
+  cursor: pointer;
 }
 
-.carousel-dots .active {
-  width: 28px;
+#slide1:checked ~ .carousel-dots label:nth-child(1),
+#slide2:checked ~ .carousel-dots label:nth-child(2),
+#slide3:checked ~ .carousel-dots label:nth-child(3),
+#slide4:checked ~ .carousel-dots label:nth-child(4) {
+  width: 30px;
   background: white;
 }
+
+/* =========================
+   PDF modal windows
+========================= */
+
+.pdf-modal {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.pdf-modal:target {
+  display: flex;
+}
+
+.pdf-window {
+  position: relative;
+
+  width: min(900px, 95vw);
+  height: min(700px, 90vh);
+  overflow: hidden;
+
+  background: white;
+  border-radius: 12px;
+}
+
+.pdf-window iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  z-index: 5;
+
+  width: 38px;
+  height: 38px;
+
+  color: white;
+  font-size: 2rem;
+  line-height: 34px;
+  text-align: center;
+
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 50%;
+}
+
+/* =========================
+   About section
+========================= */
 
 .about {
   display: flex;
@@ -285,13 +430,6 @@ h1 {
 
   min-height: 1050px;
   padding-top: 450px;
-}
-
-.about h2,
-.contact h2 {
-  text-align: right;
-  font-size: clamp(3rem, 6vw, 6rem);
-  letter-spacing: -0.08em;
 }
 
 .about-content {
@@ -317,6 +455,10 @@ h1 {
 .about-content p + p {
   margin-top: 20px;
 }
+
+/* =========================
+   Contact section
+========================= */
 
 .contact {
   min-height: 850px;
@@ -353,6 +495,7 @@ textarea {
 
   color: white;
   font: inherit;
+
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 8px;
@@ -363,11 +506,16 @@ button {
 
   color: #00203b;
   font: inherit;
+
   background: white;
   border: 0;
   border-radius: 999px;
   cursor: pointer;
 }
+
+/* =========================
+   Mobile layout
+========================= */
 
 @media (max-width: 700px) {
   .nav {
@@ -385,6 +533,22 @@ button {
 
   .hero-image {
     height: 230px;
+  }
+
+  .portfolio-card {
+    flex-basis: 85vw;
+  }
+
+  #slide2:checked ~ .portfolio-carousel .portfolio-track {
+    transform: translateX(calc(-85vw - 25px));
+  }
+
+  #slide3:checked ~ .portfolio-carousel .portfolio-track {
+    transform: translateX(calc(-170vw - 50px));
+  }
+
+  #slide4:checked ~ .portfolio-carousel .portfolio-track {
+    transform: translateX(calc(-255vw - 75px));
   }
 
   .about {
@@ -411,4 +575,39 @@ button {
     grid-template-columns: 1fr;
     gap: 40px;
   }
+
+  .pdf-modal {
+    padding: 10px;
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  color: #00203b;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+
+  transition: 0.3s ease;
+}
+
+.back-to-top:hover {
+  color: white;
+  background: var(--blue);
+  transform: translateY(-5px);
 }
